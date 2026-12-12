@@ -49,8 +49,44 @@ jobs:
       - name: Rename outputs
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/debug/app-debug.apk "out/dogru-sik-${GITHUB_REF_NAME//\//-}-debug.apk"
-          cp app/build/outputs/bundle/release/app-release.aab "out/dogru-sik-${GITHUB_REF_NAME//\//-}-release.aab"
+          VERSION=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          CODE=$(grep -oP 'versionCode = \K[0-9]+' app/build.gradle.kts)
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "CODE=$CODE" >> "$GITHUB_ENV"
+          cp app/build/outputs/apk/debug/app-debug.apk "out/dogru-sik-$VERSION-debug.apk"
+          cp app/build/outputs/bundle/release/app-release.aab "out/dogru-sik-$VERSION-release.aab"
+
+      # Affiche le certificat qui signe l'AAB : doit être la clé d'upload (SHA-256 1C:0F:9F:9F…).
+      - name: Check release signature
+        run: |
+          if keytool -printcert -jarfile app/build/outputs/bundle/release/app-release.aab > /tmp/cert.txt 2>&1; then
+            grep -E "Owner|SHA256" /tmp/cert.txt
+            echo "SIGNED=true" >> "$GITHUB_ENV"
+          else
+            echo "AAB release NON signé (secrets UPLOAD_* absents ?)"
+            echo "SIGNED=false" >> "$GITHUB_ENV"
+          fi
+
+      # Dernier build de main : APK de test + AAB, sur la branche « builds » (récupérable sans artefact Actions).
+      - name: Publish builds branch
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          rm -rf /tmp/builds && mkdir -p /tmp/builds && cp out/* /tmp/builds/
+          cd /tmp/builds
+          {
+            echo "# Doğru Şık $VERSION (versionCode $CODE) — build ${GITHUB_SHA::7}"
+            echo
+            echo "- \`dogru-sik-$VERSION-debug.apk\` : APK de test, s'installe directement sur un téléphone."
+            echo "- \`dogru-sik-$VERSION-release.aab\` : à envoyer dans la Play Console (signé avec la clé d'upload : $SIGNED)."
+          } > README.md
+          git init -q -b builds
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Build $VERSION (${GITHUB_SHA::7})"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" builds
 
       - name: Upload test report and screenshots
         if: always()
