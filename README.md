@@ -1,16 +1,16 @@
-# Cevabı
+# Doğru Şık
 
-App Android publiée en 2018 sur Google Play (`tp.destroy.neo.cevab`), réécrite en décembre 2026 pour
+App Android publiée en 2018 sur Google Play sous le nom « Cevabı Tablet » (`tp.destroy.neo.cevab`), rebaptisée **Doğru Şık** (« la bonne réponse ») et réécrite en décembre 2026 pour
 repasser les règles actuelles du Play Store. On touche A, B, C ou D : la lettre s'affiche en plein écran
 à sa couleur, un anneau compte 30 secondes pendant lesquelles on ne peut pas revenir, puis le bouton
 **Dönmek** ramène au choix.
 
-- Maquettes : canvas Claude Design « Cevabı — écrans de l'app » (téléphone et tablette, portrait et paysage, 3 pistes d'icône)
+- Maquettes : canvas Claude Design « Doğru Şık — écrans de l'app » (téléphone et tablette, portrait et paysage ; icône retenue : « Anneau »)
 - Politique de confidentialité (publique, tr / en / fr / nl) : https://claude.ai/artifact/X8HCXv16nCmu94Z69sk6MC — URL à coller dans la Play Console
 
 ## Ce qui change par rapport à 2018
 
-| | 2018 (v2.0, « Cevabı Tablet ») | 2026 (v3.0, « Cevabı ») |
+| | 2018 (v2.0, « Cevabı Tablet ») | 2026 (v3.0, « Doğru Şık ») |
 |---|---|---|
 | targetSdk / minSdk | 26 / 15 | **36** / 24 |
 | versionCode / versionName | 2 / 2.0 | **3 / 3.0** |
@@ -21,6 +21,7 @@ repasser les règles actuelles du Play Store. On touche A, B, C ou D : la lettre
 | Icône | livre + chapeau + laurier (PNG) | **« Anneau »** vectoriel adaptatif + version monochrome (thèmes Android 13+) |
 | Retour | `onBackPressed()` vidé | `BackHandler` compatible retour prédictif : bloqué 30 s, puis retour au choix |
 | Rotation | compteur remis à zéro | l'échéance est sauvegardée, le compte continue |
+| Nom | Cevabı Tablet | **Doğru Şık** (même package : la fiche et les installations existantes sont conservées) |
 | Langues | turc | turc (défaut), anglais, français, néerlandais |
 | Poids | 6,4 Mo de PNG de fond | aucune image matricielle dans l'interface |
 | Permissions / réseau / pub | aucune | aucune |
@@ -49,7 +50,7 @@ Ils touchent l'écran comme un utilisateur (l'équivalent Android de Playwright,
   L'horloge est simulée (`TimeSource`) : les 30 s passent instantanément.
 - `ScreenFormatTest` : dans 8 formats (petit téléphone, téléphone portrait/paysage, pliable ouvert, tablette
   portrait/paysage, thème sombre), vérifie la grille 2 × 2 ou la ligne de 4 tuiles, que tout tient dans l'écran,
-  et prend des captures avec Roborazzi (`app/build/outputs/roborazzi/`, artefact `cevabi-tests`).
+  et prend des captures avec Roborazzi (`app/build/outputs/roborazzi/`, artefact `dogru-sik-tests`).
 - `LocaleTest` : textes en français, anglais, néerlandais, et repli sur le turc pour une autre langue.
 
 En local : `./gradlew testDebugUnitTest` (tests) ou `./gradlew recordRoborazziDebug` (tests + captures).
@@ -57,7 +58,7 @@ En local : `./gradlew testDebugUnitTest` (tests) ou `./gradlew recordRoborazziDe
 ## Compiler
 
 **GitHub Actions** (`.github/workflows/build.yml`) : à chaque push sur `main`, lint + APK debug + AAB release
-(artefact `cevabi-build`). Un tag `v*` publie en plus une Release GitHub avec l'APK de test et l'AAB.
+(artefact `dogru-sik-build`). Un tag `v*` publie en plus une Release GitHub avec l'APK de test et l'AAB.
 
 **Android Studio** : *File ▸ Open* ce dossier, puis *Build ▸ Generate Signed App Bundle*.
 
@@ -78,8 +79,10 @@ La Play Console attend un AAB signé avec la clé d'upload de 2018 :
 - 8 déclarations en retard dans *Contenu de l'application* : sécurité des données, fonctionnalités financières,
   applis de santé, règles de confidentialité, accès à l'application, cible et contenu, identifiant publicitaire,
   applis gouvernementales.
-- Avant l'envoi : renommer la fiche en **Cevabı** (sans « Tablet »), nouvelle icône 512 px et bannière
+- Avant l'envoi : renommer la fiche en **Doğru Şık**, nouvelle icône 512 px et bannière
   (`play-store/`), au moins 2 captures téléphone (et tablette 7"/10" si tu veux apparaître comme compatible tablette).
+
+Les noms internes du code (`CevabiApp`, `Theme.Cevabi`, package `tp.destroy.neo.cevab`) n'apparaissent pas à l'écran et restent inchangés.
 
 ## Structure
 

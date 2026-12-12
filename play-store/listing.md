@@ -1,17 +1,17 @@
 # Textes de la fiche Play Store
 
 Limites Play : titre 30 caractères, description courte 80, description longue 4000.
-Le titre de la fiche devient « Cevabı » (l'ancien « Cevabı Tablet » est abandonné).
+Le titre de la fiche devient « Doğru Şık » (l'ancien nom « Cevabı Tablet » est abandonné ; le package tp.destroy.neo.cevab ne change pas).
 
 ## Turc (langue par défaut de la fiche)
 
-**Titre** : Cevabı
+**Titre** : Doğru Şık
 
 **Description courte** : Seçilen cevabı (A, B, C, D) tam ekranda gösterir, 30 saniye bekletir.
 
 **Description longue** :
 
-Cevabı, sınıfta veya evde yapılan soru-cevap oyunları için basit bir yardımcıdır.
+Doğru Şık, sınıfta veya evde yapılan soru-cevap oyunları için basit bir yardımcıdır.
 
 • A, B, C veya D'ye dokunun: seçilen harf tüm ekranı kaplar.
 • 30 saniyelik bekleme süresi boyunca geri dönülemez; süre dolunca « Dönmek » düğmesi belirir.
@@ -21,13 +21,13 @@ Sürüm 3.0: yepyeni tasarım, telefon ve tablette dikey/yatay uyumlu ekranlar, 
 
 ## Français
 
-**Titre** : Cevabı
+**Titre** : Doğru Şık
 
 **Description courte** : Affiche la réponse choisie (A, B, C, D) en plein écran, avec 30 s d'attente.
 
 **Description longue** :
 
-Cevabı est un petit assistant pour les jeux de questions-réponses, en classe ou à la maison.
+Doğru Şık est un petit assistant pour les jeux de questions-réponses, en classe ou à la maison.
 
 • Touchez A, B, C ou D : la lettre choisie remplit tout l'écran.
 • Impossible de revenir en arrière pendant les 30 secondes d'attente ; ensuite le bouton « Retour » apparaît.
@@ -37,13 +37,13 @@ Version 3.0 : nouveau design, écrans adaptés au téléphone et à la tablette 
 
 ## English
 
-**Title**: Cevabı
+**Title**: Doğru Şık
 
 **Short description**: Shows the chosen answer (A, B, C, D) full screen, with a 30-second wait.
 
 **Full description**:
 
-Cevabı is a small helper for quiz games, in class or at home.
+Doğru Şık is a small helper for quiz games, in class or at home.
 
 • Tap A, B, C or D: the chosen letter fills the whole screen.
 • No going back during the 30-second wait; then the "Back" button appears.

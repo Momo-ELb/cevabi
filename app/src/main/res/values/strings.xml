@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Langue par défaut : turc. -->
 <resources>
-    <string name="app_name" translatable="false">Cevabı</string>
+    <string name="app_name" translatable="false">Doğru Şık</string>
     <string name="choose_answer">Cevabı seçiniz</string>
     <plurals name="home_hint">
         <item quantity="one">Harf tam ekranda gösterilir. Geri dönmeden önce %d saniye beklenir.</item>

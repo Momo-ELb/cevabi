@@ -1,4 +1,4 @@
-name: Build Cevabı
+name: Build Doğru Şık
 
 on:
   push:
@@ -49,14 +49,14 @@ jobs:
       - name: Rename outputs
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/debug/app-debug.apk "out/cevabi-${GITHUB_REF_NAME//\//-}-debug.apk"
-          cp app/build/outputs/bundle/release/app-release.aab "out/cevabi-${GITHUB_REF_NAME//\//-}-release.aab"
+          cp app/build/outputs/apk/debug/app-debug.apk "out/dogru-sik-${GITHUB_REF_NAME//\//-}-debug.apk"
+          cp app/build/outputs/bundle/release/app-release.aab "out/dogru-sik-${GITHUB_REF_NAME//\//-}-release.aab"
 
       - name: Upload test report and screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cevabi-tests
+          name: dogru-sik-tests
           path: |
             app/build/outputs/roborazzi/
             app/build/reports/tests/
@@ -73,7 +73,7 @@ jobs:
             rm -rf /tmp/shots && mkdir -p /tmp/shots && cp app/build/outputs/roborazzi/*.png /tmp/shots/
             cd /tmp/shots
             {
-              echo "# Captures de Cevabı (build ${GITHUB_SHA::7})"
+              echo "# Captures de Doğru Şık (build ${GITHUB_SHA::7})"
               echo
               echo "Générées par les tests Robolectric + Roborazzi. Retour au code : branche main."
               echo
@@ -91,7 +91,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cevabi-build
+          name: dogru-sik-build
           path: |
             out/
             app/build/reports/lint-results-debug.html
