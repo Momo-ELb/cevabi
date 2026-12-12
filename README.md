@@ -6,7 +6,7 @@ repasser les règles actuelles du Play Store. On touche A, B, C ou D : la lettre
 **Dönmek** ramène au choix.
 
 - Maquettes : canvas Claude Design « Cevabı — écrans de l'app » (téléphone et tablette, portrait et paysage, 3 pistes d'icône)
-- Politique de confidentialité : artefact « Cevabı – Gizlilik Politikası » (tr / en / fr / nl), à rendre public et à coller dans la Play Console
+- Politique de confidentialité (publique, tr / en / fr / nl) : https://claude.ai/artifact/X8HCXv16nCmu94Z69sk6MC — URL à coller dans la Play Console
 
 ## Ce qui change par rapport à 2018
 
