@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Langue par défaut : turc. -->
+<resources>
+    <string name="app_name" translatable="false">Cevabı</string>
+    <string name="choose_answer">Cevabı seçiniz</string>
+    <plurals name="home_hint">
+        <item quantity="one">Harf tam ekranda gösterilir. Geri dönmeden önce %d saniye beklenir.</item>
+        <item quantity="other">Harf tam ekranda gösterilir. Geri dönmeden önce %d saniye beklenir.</item>
+    </plurals>
+    <plurals name="wait_duration">
+        <item quantity="one">Bekleme süresi: %d saniye</item>
+        <item quantity="other">Bekleme süresi: %d saniye</item>
+    </plurals>
+    <string name="answer_label">Cevap</string>
+    <string name="answer_content_description">Cevap %1$s</string>
+    <string name="seconds_short">%d sn</string>
+    <plurals name="wait_seconds">
+        <item quantity="one">%d saniye bekleyin</item>
+        <item quantity="other">%d saniye bekleyin</item>
+    </plurals>
+    <string name="time_is_up">Süre doldu</string>
+    <string name="done_chip">Bitti</string>
+    <string name="back">Dönmek</string>
+    <string name="locked_note">Süre bitene kadar geri dönülemez</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="choose_answer">Choose the answer</string>
+    <plurals name="home_hint">
+        <item quantity="one">The letter is shown full screen. You wait %d second before going back.</item>
+        <item quantity="other">The letter is shown full screen. You wait %d seconds before going back.</item>
+    </plurals>
+    <plurals name="wait_duration">
+        <item quantity="one">Wait time: %d second</item>
+        <item quantity="other">Wait time: %d seconds</item>
+    </plurals>
+    <string name="answer_label">Answer</string>
+    <string name="answer_content_description">Answer %1$s</string>
+    <string name="seconds_short">%d s</string>
+    <plurals name="wait_seconds">
+        <item quantity="one">Wait %d second</item>
+        <item quantity="other">Wait %d seconds</item>
+    </plurals>
+    <string name="time_is_up">Time is up</string>
+    <string name="done_chip">Done</string>
+    <string name="back">Back</string>
+    <string name="locked_note">You can go back when the time is up</string>
+</resources>

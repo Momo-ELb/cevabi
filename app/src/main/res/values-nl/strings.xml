@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="choose_answer">Kies het antwoord</string>
+    <plurals name="home_hint">
+        <item quantity="one">De letter verschijnt op het volledige scherm. Je wacht %d seconde voor je terug kunt.</item>
+        <item quantity="other">De letter verschijnt op het volledige scherm. Je wacht %d seconden voor je terug kunt.</item>
+    </plurals>
+    <plurals name="wait_duration">
+        <item quantity="one">Wachttijd: %d seconde</item>
+        <item quantity="other">Wachttijd: %d seconden</item>
+    </plurals>
+    <string name="answer_label">Antwoord</string>
+    <string name="answer_content_description">Antwoord %1$s</string>
+    <string name="seconds_short">%d s</string>
+    <plurals name="wait_seconds">
+        <item quantity="one">Wacht %d seconde</item>
+        <item quantity="other">Wacht %d seconden</item>
+    </plurals>
+    <string name="time_is_up">De tijd is om</string>
+    <string name="done_chip">Klaar</string>
+    <string name="back">Terug</string>
+    <string name="locked_note">Terug kan pas als de tijd om is</string>
+</resources>
