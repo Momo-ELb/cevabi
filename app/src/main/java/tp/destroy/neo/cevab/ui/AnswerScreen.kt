@@ -70,10 +70,11 @@ fun AnswerScreen(
     onBack: () -> Unit,
     totalMillis: Long = WAIT_SECONDS * 1000L,
 ) {
-    val clock = remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
-    LaunchedEffect(deadline) {
+    val time = LocalTimeSource.current
+    val clock = remember { mutableLongStateOf(time.now()) }
+    LaunchedEffect(deadline, time) {
         while (clock.longValue < deadline) {
-            withFrameMillis { clock.longValue = SystemClock.elapsedRealtime() }
+            withFrameMillis { clock.longValue = time.now() }
         }
     }
     val remainingMillis by remember(deadline) {
@@ -115,6 +116,7 @@ fun AnswerScreen(
             val large = (if (maxWidth < maxHeight) maxWidth else maxHeight) >= 600.dp
             if (landscape) {
                 val vPad = if (large) 64.dp else 24.dp
+                val ring = (maxHeight - vPad * 2).coerceAtMost(maxWidth * 0.5f)
                 Row(
                     modifier = Modifier
                         .fillMaxSize()
@@ -122,7 +124,6 @@ fun AnswerScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(if (large) 80.dp else 40.dp),
                 ) {
-                    val ring = (maxHeight - vPad * 2).coerceAtMost(maxWidth * 0.5f)
                     CountdownRing(answer, progress, Modifier.size(ring))
                     Column(
                         modifier = Modifier.weight(1f),

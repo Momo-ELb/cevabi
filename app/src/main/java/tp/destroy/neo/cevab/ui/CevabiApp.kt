@@ -1,6 +1,5 @@
 package tp.destroy.neo.cevab.ui
 
-import android.os.SystemClock
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -19,6 +18,7 @@ import androidx.compose.runtime.setValue
  */
 @Composable
 fun CevabiApp() {
+    val time = LocalTimeSource.current
     var selected by rememberSaveable { mutableStateOf<Answer?>(null) }
     var deadline by rememberSaveable { mutableLongStateOf(0L) }
 
@@ -29,7 +29,7 @@ fun CevabiApp() {
     ) { answer ->
         if (answer == null) {
             HomeScreen(onPick = { picked ->
-                deadline = SystemClock.elapsedRealtime() + WAIT_SECONDS * 1000L
+                deadline = time.now() + WAIT_SECONDS * 1000L
                 selected = picked
             })
         } else {

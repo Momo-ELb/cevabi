@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.roborazzi)
 }
 
 // Signature de release : clé d'UPLOAD Play App Signing (celle de 2018, SHA-256 B5:8A:BB:2B…).
@@ -71,6 +72,17 @@ android {
         compose = true
     }
 
+    testOptions {
+        unitTests {
+            // Robolectric a besoin des ressources (textes, polices, icônes) pour rendre les écrans.
+            isIncludeAndroidResources = true
+            all { test ->
+                test.systemProperty("robolectric.graphicsMode", "NATIVE")
+                test.maxHeapSize = "2g"
+            }
+        }
+    }
+
     bundle {
         language {
             // Toutes les langues dans chaque split : changer la langue du téléphone ne demande pas de téléchargement.
@@ -94,4 +106,13 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
+
+    // Tests d'interface sur JVM : Compose UI Test + Robolectric, captures d'écran avec Roborazzi
+    testImplementation(libs.junit4)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.ext.junit)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.roborazzi)
 }

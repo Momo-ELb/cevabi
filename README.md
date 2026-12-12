@@ -39,6 +39,21 @@ repasser les règles actuelles du Play Store. On touche A, B, C ou D : la lettre
 Les grandes lettres sont dimensionnées d'après la taille de leur tuile ou de l'anneau, pas d'après
 l'échelle de police du système, pour ne jamais déborder.
 
+## Tests
+
+Tests d'interface automatisés sur JVM (Compose UI Test + Robolectric), lancés à chaque build par GitHub Actions.
+Ils touchent l'écran comme un utilisateur (l'équivalent Android de Playwright, qui ne pilote que des pages web) :
+
+- `CevabiFlowTest` : accueil, choix d'une lettre, compte à rebours seconde par seconde, retour système ignoré
+  pendant l'attente, « Dönmek » et retour système après 30 s, nouveau choix, état conservé après rotation.
+  L'horloge est simulée (`TimeSource`) : les 30 s passent instantanément.
+- `ScreenFormatTest` : dans 8 formats (petit téléphone, téléphone portrait/paysage, pliable ouvert, tablette
+  portrait/paysage, thème sombre), vérifie la grille 2 × 2 ou la ligne de 4 tuiles, que tout tient dans l'écran,
+  et prend des captures avec Roborazzi (`app/build/outputs/roborazzi/`, artefact `cevabi-tests`).
+- `LocaleTest` : textes en français, anglais, néerlandais, et repli sur le turc pour une autre langue.
+
+En local : `./gradlew testDebugUnitTest` (tests) ou `./gradlew recordRoborazziDebug` (tests + captures).
+
 ## Compiler
 
 **GitHub Actions** (`.github/workflows/build.yml`) : à chaque push sur `main`, lint + APK debug + AAB release

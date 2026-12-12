@@ -44,13 +44,24 @@ jobs:
           UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon --stacktrace lintDebug assembleDebug bundleRelease
+          ./gradlew --no-daemon --stacktrace lintDebug recordRoborazziDebug assembleDebug bundleRelease
 
       - name: Rename outputs
         run: |
           mkdir -p out
           cp app/build/outputs/apk/debug/app-debug.apk "out/cevabi-${GITHUB_REF_NAME//\//-}-debug.apk"
           cp app/build/outputs/bundle/release/app-release.aab "out/cevabi-${GITHUB_REF_NAME//\//-}-release.aab"
+
+      - name: Upload test report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cevabi-tests
+          path: |
+            app/build/outputs/roborazzi/
+            app/build/reports/tests/
+            app/build/test-results/
+          if-no-files-found: warn
 
       - name: Upload artifacts
         if: always()
