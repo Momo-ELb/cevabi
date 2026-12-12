@@ -63,6 +63,30 @@ jobs:
             app/build/test-results/
           if-no-files-found: warn
 
+      # Captures visibles directement sur GitHub : branche « screenshots », avec un README qui les affiche.
+      - name: Publish screenshots branch
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ls app/build/outputs/roborazzi/*.png >/dev/null 2>&1; then
+            rm -rf /tmp/shots && mkdir -p /tmp/shots && cp app/build/outputs/roborazzi/*.png /tmp/shots/
+            cd /tmp/shots
+            {
+              echo "# Captures de Cevabı (build ${GITHUB_SHA::7})"
+              echo
+              echo "Générées par les tests Robolectric + Roborazzi. Retour au code : branche main."
+              echo
+              for f in $(ls *.png | sort); do echo "### ${f%.png}"; echo; echo "<img src=\"$f\" width=\"360\">"; echo; done
+            } > README.md
+            git init -q -b screenshots
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -q -m "Captures ${GITHUB_SHA::7}"
+            git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" screenshots
+          fi
+
       - name: Upload artifacts
         if: always()
         uses: actions/upload-artifact@v4

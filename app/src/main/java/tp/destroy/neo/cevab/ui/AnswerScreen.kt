@@ -86,9 +86,12 @@ fun AnswerScreen(
     val done by remember(deadline) { derivedStateOf { remainingMillis == 0L } }
     val progress: () -> Float = { remainingMillis.toFloat() / totalMillis }
 
-    // Retour système (geste ou bouton) : sans effet pendant l'attente, puis retour au choix.
-    BackHandler(enabled = !done) { }
-    BackHandler(enabled = done, onBack = onBack)
+    // Retour système (geste ou bouton) : un seul gestionnaire, toujours actif sur cet écran.
+    // Pendant l'attente il ne fait rien ; ensuite il ramène au choix. (Deux BackHandler qui
+    // s'activent/désactivent l'un l'autre ne basculaient pas : le retour aurait pu fermer l'app.)
+    BackHandler {
+        if (done) onBack()
+    }
 
     HideSystemBars(darkIcons = answer.hasDarkContent)
     KeepScreenOn(active = !done)
