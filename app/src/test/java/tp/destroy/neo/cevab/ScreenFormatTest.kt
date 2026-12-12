@@ -80,6 +80,8 @@ abstract class ScreenFormatTest(
 
         rule.onNodeWithContentDescription("Cevap B").assertIsDisplayed()
         rule.onNodeWithText("18 saniye bekleyin").assertIsDisplayed()
+        // Le statut tient sur une seule ligne, dans tous les formats.
+        assertTrue("statut sur une ligne", rule.onNodeWithText("18 saniye bekleyin").lineCount() == 1)
         rule.onNodeWithText("Süre bitene kadar geri dönülemez").assertIsDisplayed()
         shot("2-reponse-18s")
 

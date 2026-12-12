@@ -119,7 +119,8 @@ fun AnswerScreen(
             val large = (if (maxWidth < maxHeight) maxWidth else maxHeight) >= 600.dp
             if (landscape) {
                 val vPad = if (large) 64.dp else 24.dp
-                val ring = (maxHeight - vPad * 2).coerceAtMost(maxWidth * 0.5f)
+                // L'anneau laisse au moins ~45 % de la largeur au texte, pour que le statut tienne sur une ligne.
+                val ring = (maxHeight - vPad * 2).coerceAtMost(maxWidth * 0.42f)
                 Row(
                     modifier = Modifier
                         .fillMaxSize()
@@ -137,7 +138,7 @@ fun AnswerScreen(
                             answer = answer,
                             textSize = if (large) 16.sp else 15.sp,
                         )
-                        StatusText(statusText, if (large) 48.sp else 28.sp)
+                        StatusText(statusText, if (large) 44.sp else 28.sp)
                         BottomAction(done, answer, large, onBack, fill = false)
                     }
                 }

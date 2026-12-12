@@ -2,6 +2,10 @@ package tp.destroy.neo.cevab
 
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.test.ext.junit.rules.ActivityScenarioRule
@@ -47,8 +51,20 @@ fun CevabiRule.elapse(time: FakeTimeSource, seconds: Int) {
 
 /** Geste ou bouton « retour » du système. */
 fun CevabiRule.pressSystemBack() {
-    runOnUiThread { activity.onBackPressedDispatcher.onBackPressed() }
-    settle(500L)
+    runOnUiThread {
+        activity.onBackPressedDispatcher.onBackPressed()
+        // L'état modifié hors d'un clic Compose doit être signalé avant la prochaine image.
+        Snapshot.sendApplyNotifications()
+    }
+    waitForIdle()
+    settle()
 }
 
 val CevabiRule.isFinishing: Boolean get() = activity.isFinishing
+
+/** Nombre de lignes affichées par un texte (pour détecter un retour à la ligne indésirable). */
+fun SemanticsNodeInteraction.lineCount(): Int {
+    val results = mutableListOf<TextLayoutResult>()
+    fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action?.invoke(results)
+    return results.firstOrNull()?.lineCount ?: 0
+}
