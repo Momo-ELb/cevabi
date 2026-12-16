@@ -14,7 +14,11 @@ log()  { echo "[api$API] $*" | tee -a "$OUT/steps.txt"; }
 ko()   { log "ÉCHEC : $*"; FAIL=1; }
 shot() { adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null || true; }
 dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb exec-out cat /sdcard/ui.xml 2>/dev/null; }
-focused() { adb shell dumpsys window windows 2>/dev/null | grep -E "mCurrentFocus|mFocusedApp" | grep -q "$PKG"; }
+# Activité au premier plan (la sortie de dumpsys varie selon la version d'Android).
+focused() {
+  adb shell dumpsys activity activities 2>/dev/null | grep -E "mResumedActivity|topResumedActivity|ResumedActivity:" | grep -q "$PKG" \
+  || adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus|mFocusedApp" | grep -q "$PKG"
+}
 
 # Touche la tuile dont la description d'accessibilité correspond (ex. « Answer A »).
 tap_desc() {
@@ -31,6 +35,9 @@ tap_desc() {
 log "Installation de $(basename "$APK")"
 adb install -r "$APK" > "$OUT/install.txt" 2>&1 || { ko "installation impossible"; cat "$OUT/install.txt"; exit 1; }
 adb logcat -c || true
+# Bulle système « Viewing full screen / Got it » (affichée une seule fois par Android au premier plein écran) :
+# on la marque comme déjà vue, sinon elle intercepte les touches simulées.
+adb shell settings put secure immersive_mode_confirmations confirmed || true
 
 log "1. Lancement"
 adb shell am start -W -n "$PKG/.MainActivity" > "$OUT/start.txt" 2>&1
