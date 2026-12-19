@@ -3,7 +3,7 @@
 # La version de Kotlin est alignée sur celle du plugin Compose compiler déclaré ci-dessous.
 # 2.4.21 et pas 2.5 : CodeQL (security.yml) ne prend pas encore en charge Kotlin 2.4.30 et plus.
 agp = "9.5.3"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 coreKtx = "1.20.0"
 activityCompose = "1.13.1"
 composeBom = "2026.12.00"
