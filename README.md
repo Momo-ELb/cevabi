@@ -82,7 +82,7 @@ Le smoke test (`.github/workflows/smoke.yml`) continue de tester l'APK release (
 
 ## Compiler
 
-Outils : AGP 9.5.3 (Kotlin intégré, Kotlin 2.5), Gradle 9.9, JDK 21, Compose BOM 2026.12, compileSdk 37.1.
+Outils : AGP 9.5.3 (Kotlin intégré, Kotlin 2.4.21 : CodeQL ne lit pas encore Kotlin 2.5), Gradle 9.9, JDK 21, Compose BOM 2026.12, compileSdk 37.1.
 
 **GitHub Actions** (`.github/workflows/build.yml`) : à chaque push sur `main`, lint + APK debug + AAB release
 (artefact `dogru-sik-build`). Un tag `v*` publie en plus une Release GitHub avec l'APK de test et l'AAB.
