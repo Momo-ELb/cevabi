@@ -72,7 +72,8 @@ Le smoke test (`.github/workflows/smoke.yml`) continue de tester l'APK release (
 
 - CodeQL (requêtes `security-extended`, Kotlin/Java) à chaque push, PR et chaque lundi ; résultats dans l'onglet
   Security › Code scanning du dépôt.
-- Graphe des dépendances Gradle envoyé à GitHub (« Dependency graph » à activer dans Settings › Code security) :
+- Graphe des dépendances Gradle (classpath d'exécution release : ce que l'APK embarque, pas les outils de build)
+  envoyé à GitHub (« Dependency graph » à activer dans Settings › Code security) :
   Dependabot alerte sur toute bibliothèque vulnérable et propose
   les mises à jour chaque lundi (`.github/dependabot.yml`, bibliothèques et actions).
 - Revue des dépendances sur chaque PR : refusée si une dépendance ajoutée a une vulnérabilité connue (gravité

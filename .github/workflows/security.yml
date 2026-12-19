@@ -56,11 +56,14 @@ jobs:
           distribution: temurin
           java-version: "21"
       # Envoie le graphe des dépendances Gradle à GitHub (alertes Dependabot). Sur une PR, le graphe est rattaché
-      # au commit de tête, ce qui permet la revue juste après.
+      # au commit de tête, ce qui permet la revue juste après. Seul le classpath d'exécution release est envoyé :
+      # ce que l'APK embarque vraiment. Les outils de build (AGP, Kotlin, et leurs propres dépendances comme
+      # Bouncy Castle) ne sont pas dans l'app ; ils suivent les mises à jour d'AGP (Dependabot sur le catalogue).
       - uses: gradle/actions/dependency-submission@v4
         with:
           dependency-resolution-task: ":app:dependencies"
           additional-arguments: "--configuration releaseRuntimeClasspath"
+          dependency-graph-include-configurations: "releaseRuntimeClasspath"
       - name: Revue des dépendances (PR)
         if: github.event_name == 'pull_request'
         uses: actions/dependency-review-action@v4

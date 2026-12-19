@@ -4,6 +4,7 @@ import android.app.LocaleManager
 import android.content.Context
 import android.os.Build
 import android.os.LocaleList
+import android.os.SystemClock
 import androidx.annotation.RequiresApi
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.ComposeTestRule
@@ -11,6 +12,26 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.DpRect
 import androidx.test.platform.app.InstrumentationRegistry
+
+/**
+ * Attente en temps réel qui pompe les images de Compose. Le compte à rebours lit l'horloge à chaque image :
+ * Compose n'est jamais « au repos » et le `waitUntil` standard expire (ComposeNotIdleException). Les tests
+ * pilotent donc l'horloge de Compose (`mainClock.autoAdvance = false`) et avancent d'une image à chaque tour,
+ * pendant que le vrai temps (SystemClock) s'écoule.
+ */
+fun ComposeTestRule.waitFor(timeoutMillis: Long, description: String, condition: () -> Boolean) {
+    val start = SystemClock.uptimeMillis()
+    while (!condition()) {
+        mainClock.advanceTimeByFrame()
+        Thread.sleep(40L)
+        if (SystemClock.uptimeMillis() - start > timeoutMillis) {
+            throw AssertionError("Délai de $timeoutMillis ms dépassé : $description")
+        }
+    }
+}
+
+/** Laisse passer les animations (transition d'écran, tuile enfoncée) sur l'horloge pilotée. */
+fun ComposeTestRule.settle(millis: Long = 1_000L) = mainClock.advanceTimeBy(millis)
 
 /** Vrai si au moins un nœud affiche [text] en ce moment (sans échouer quand l'écran se recrée). */
 fun ComposeTestRule.hasText(text: String): Boolean =
