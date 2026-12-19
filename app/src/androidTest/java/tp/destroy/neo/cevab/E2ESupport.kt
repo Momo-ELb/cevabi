@@ -18,6 +18,19 @@ fun ComposeTestRule.hasText(text: String): Boolean =
 
 fun ComposeTestRule.rootBounds(): DpRect = onRoot().getUnclippedBoundsInRoot()
 
+/** Vrai si la fenêtre est plus large que haute ; faux (sans échouer) tant que l'activité se recrée. */
+fun ComposeTestRule.isLandscape(): Boolean = try {
+    rootBounds().let { (it.right - it.left) > (it.bottom - it.top) }
+} catch (e: Throwable) {
+    false
+}
+
+fun ComposeTestRule.isPortrait(): Boolean = try {
+    rootBounds().let { (it.bottom - it.top) > (it.right - it.left) }
+} catch (e: Throwable) {
+    false
+}
+
 /** Langue par application (Android 13+), comme depuis Réglages › Langues de l'application. */
 object AppLocales {
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)

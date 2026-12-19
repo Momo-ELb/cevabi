@@ -56,7 +56,42 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
           script: |
             adb shell settings put secure immersive_mode_confirmations confirmed || true
-            ./gradlew --no-daemon connectedDebugAndroidTest
+            adb logcat -c || true
+            status=0
+            ./gradlew --no-daemon connectedDebugAndroidTest || status=$?
+            mkdir -p app/build/outputs/e2e-logs
+            adb logcat -d > app/build/outputs/e2e-logs/logcat-api${{ matrix.api }}.txt || true
+            exit $status
+
+      # Résultat de chaque test dans le journal du job et dans le résumé (les artefacts ne sont pas toujours lisibles).
+      - name: Résumé des tests
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import glob, os, xml.etree.ElementTree as ET
+          lines = []
+          for f in sorted(glob.glob("app/build/outputs/androidTest-results/connected/**/*.xml", recursive=True)):
+              r = ET.parse(f).getroot()
+              if r.tag != "testsuite":
+                  continue
+              lines.append(f"## {r.get('name')} : {r.get('tests')} tests, {r.get('failures')} échecs, {r.get('errors')} erreurs")
+              for tc in r.findall("testcase"):
+                  problems = tc.findall("failure") + tc.findall("error")
+                  if problems:
+                      lines.append(f"- ❌ `{tc.get('name')}` ({tc.get('time')} s)")
+                      lines.append("  ```")
+                      lines.append("  " + (problems[0].text or problems[0].get("message") or "").strip()[:3000].replace("\n", "\n  "))
+                      lines.append("  ```")
+                  elif tc.find("skipped") is not None:
+                      lines.append(f"- ⏭️ `{tc.get('name')}` ignoré")
+                  else:
+                      lines.append(f"- ✅ `{tc.get('name')}` ({tc.get('time')} s)")
+          text = "\n".join(lines) or "Aucun résultat de test trouvé (les tests n'ont pas démarré ?)."
+          print(text)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              out.write(text + "\n")
+          PY
+          grep -nE "FATAL EXCEPTION|AndroidRuntime: |Process crashed" -A 20 app/build/outputs/e2e-logs/logcat-*.txt | head -120 || true
 
       - name: Upload report
         if: always()
@@ -66,4 +101,5 @@ jobs:
           path: |
             app/build/reports/androidTests/connected/
             app/build/outputs/androidTest-results/connected/
+            app/build/outputs/e2e-logs/
           if-no-files-found: warn

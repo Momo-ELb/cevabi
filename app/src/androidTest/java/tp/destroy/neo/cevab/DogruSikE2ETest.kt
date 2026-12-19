@@ -88,14 +88,14 @@ class DogruSikE2ETest {
         rule.onNodeWithContentDescription(answer("C")).assertIsDisplayed()
 
         setOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE)
-        rule.waitUntil(10_000L) { rule.rootBounds().let { (it.right - it.left) > (it.bottom - it.top) } }
+        rule.waitUntil(10_000L) { rule.isLandscape() }
         // Toujours l'écran réponse, toujours bloqué : le compteur n'est pas reparti de zéro.
         rule.onNodeWithContentDescription(answer("C")).assertIsDisplayed()
         rule.onNodeWithText(str(R.string.locked_note)).assertIsDisplayed()
         rule.onNodeWithText(str(R.string.choose_answer)).assertDoesNotExist()
 
         setOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT)
-        rule.waitUntil(10_000L) { rule.rootBounds().let { (it.bottom - it.top) > (it.right - it.left) } }
+        rule.waitUntil(10_000L) { rule.isPortrait() }
         rule.onNodeWithContentDescription(answer("C")).assertIsDisplayed()
         setOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED)
     }
@@ -108,7 +108,8 @@ class DogruSikE2ETest {
         val b0 = rule.onNodeWithContentDescription(answer("B")).getUnclippedBoundsInRoot()
         assertTrue("de gauche à droite avant le changement de langue", a0.right <= b0.left)
 
-        AppLocales.set(rule.activity, "ar")
+        val appContext = rule.activity.applicationContext
+        AppLocales.set(appContext, "ar")
         try {
             // L'activité est recréée en arabe : titre arabe, grille en miroir (A à droite de B).
             rule.waitUntil(10_000L) { rule.hasText("اختر الإجابة") }
@@ -117,7 +118,7 @@ class DogruSikE2ETest {
             assertTrue("A ($a) à droite de B ($b) en arabe", a.left >= b.right)
             rule.onNodeWithText("رجوع").assertDoesNotExist()
         } finally {
-            AppLocales.reset(rule.activity)
+            AppLocales.reset(appContext)
         }
     }
 }
