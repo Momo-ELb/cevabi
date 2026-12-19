@@ -55,7 +55,7 @@ jobs:
           echo "CODE=$CODE" >> "$GITHUB_ENV"
           cp app/build/outputs/apk/debug/app-debug.apk "out/dogru-sik-$VERSION-debug.apk"
           cp app/build/outputs/bundle/release/app-release.aab "out/dogru-sik-$VERSION-release.aab"
-          # Mapping R8 : à joindre à l'AAB dans la Play Console pour lire les plantages (play-upload.yml le fait).
+          # Mapping R8 : à joindre à l'AAB dans la Play Console pour lire les plantages.
           cp app/build/outputs/mapping/release/mapping.txt "out/dogru-sik-$VERSION-mapping.txt"
 
       # Affiche le certificat qui signe l'AAB : doit être la clé d'upload (clé de 2018 : SHA-256 B5:8A:BB:2B…, ou la nouvelle clé après réinitialisation).
