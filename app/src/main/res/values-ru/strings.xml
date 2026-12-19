@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Registre : « вы ». -->
+<resources>
+    <string name="choose_answer">Выберите ответ</string>
+    <plurals name="home_hint">
+        <item quantity="one">Буква показывается на весь экран. Перед возвратом нужно подождать %d секунду.</item>
+        <item quantity="few">Буква показывается на весь экран. Перед возвратом нужно подождать %d секунды.</item>
+        <item quantity="many">Буква показывается на весь экран. Перед возвратом нужно подождать %d секунд.</item>
+        <item quantity="other">Буква показывается на весь экран. Перед возвратом нужно подождать %d секунды.</item>
+    </plurals>
+    <plurals name="wait_duration">
+        <item quantity="one">Время ожидания: %d секунда</item>
+        <item quantity="few">Время ожидания: %d секунды</item>
+        <item quantity="many">Время ожидания: %d секунд</item>
+        <item quantity="other">Время ожидания: %d секунды</item>
+    </plurals>
+    <string name="answer_label">Ответ</string>
+    <string name="answer_content_description">Ответ %1$s</string>
+    <string name="seconds_short">%d с</string>
+    <plurals name="wait_seconds">
+        <item quantity="one">Подождите %d секунду</item>
+        <item quantity="few">Подождите %d секунды</item>
+        <item quantity="many">Подождите %d секунд</item>
+        <item quantity="other">Подождите %d секунды</item>
+    </plurals>
+    <string name="time_is_up">Время вышло</string>
+    <string name="done_chip">Готово</string>
+    <string name="back">Назад</string>
+    <string name="locked_note">Вернуться можно будет, когда время выйдет</string>
+</resources>

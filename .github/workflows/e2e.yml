@@ -1,0 +1,106 @@
+name: Tests E2E émulateur
+
+# Tests instrumentés (app/src/androidTest) : vraie activité, vraie horloge, rotation, langue par application
+# (arabe, de droite à gauche). Android 14 et Android 16. Rapport dans l'artefact « e2e-apiNN ».
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths: ["app/**", "gradle/**", "*.gradle.kts", ".github/workflows/e2e.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [34, 36]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Build app and test APKs
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug assembleDebugAndroidTest
+
+      - name: Run instrumented tests on API ${{ matrix.api }}
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          script: bash .github/scripts/e2e.sh ${{ matrix.api }}
+
+      # Résultat de chaque test dans le journal du job et dans le résumé (les artefacts ne sont pas toujours lisibles).
+      - name: Résumé des tests
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import glob, os, xml.etree.ElementTree as ET
+          lines = []
+          for f in sorted(glob.glob("app/build/outputs/androidTest-results/connected/**/*.xml", recursive=True)):
+              r = ET.parse(f).getroot()
+              if r.tag != "testsuite":
+                  continue
+              lines.append(f"## {r.get('name')} : {r.get('tests')} tests, {r.get('failures')} échecs, {r.get('errors')} erreurs")
+              for tc in r.findall("testcase"):
+                  problems = tc.findall("failure") + tc.findall("error")
+                  if problems:
+                      lines.append(f"- ❌ `{tc.get('name')}` ({tc.get('time')} s)")
+                      lines.append("  ```")
+                      lines.append("  " + (problems[0].text or problems[0].get("message") or "").strip()[:3000].replace("\n", "\n  "))
+                      lines.append("  ```")
+                  elif tc.find("skipped") is not None:
+                      lines.append(f"- ⏭️ `{tc.get('name')}` ignoré")
+                  else:
+                      lines.append(f"- ✅ `{tc.get('name')}` ({tc.get('time')} s)")
+          if not lines:
+              import re
+              for f in sorted(glob.glob("app/build/reports/androidTests/connected/**/*.html", recursive=True)):
+                  html = open(f, encoding="utf-8", errors="replace").read()
+                  body = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", html, flags=re.S)
+                  body = re.sub(r"<[^>]+>", " ", body)
+                  body = re.sub(r"\s+", " ", body).strip()
+                  lines.append(f"## {f}")
+                  lines.append(body[:4000])
+          text = "\n".join(lines) or "Aucun résultat de test trouvé (les tests n'ont pas démarré ?)."
+          print(text)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              out.write(text + "\n")
+          PY
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-api${{ matrix.api }}
+          path: |
+            app/build/reports/androidTests/connected/
+            app/build/outputs/androidTest-results/connected/
+            app/build/outputs/e2e-logs/
+          if-no-files-found: warn

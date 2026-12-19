@@ -1,0 +1,18 @@
+# Mises à jour automatiques : bibliothèques Gradle (catalogue gradle/libs.versions.toml) et actions GitHub.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      androidx:
+        patterns: ["androidx.*"]
+      tests:
+        patterns: ["org.robolectric:*", "io.github.takahirom.roborazzi:*", "junit:*"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
