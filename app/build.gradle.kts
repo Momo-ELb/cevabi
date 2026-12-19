@@ -1,9 +1,7 @@
 import java.util.Properties
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.roborazzi)
 }
@@ -22,7 +20,10 @@ val hasUploadKey = signingValue("UPLOAD_STORE_FILE") != null
 
 android {
     namespace = "tp.destroy.neo.cevab"
-    compileSdk = 36
+    // Compose 1.13 (BOM 2026.12) exige de compiler contre Android 17 (API 37.1). targetSdk reste 36.
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         // Identique à l'app publiée en 2018 : obligatoire pour que Play accepte la mise à jour.
@@ -33,9 +34,13 @@ android {
         versionCode = 3
         versionName = "3.0"
 
-        // Les quatre langues de l'app ; n'embarque pas les traductions des bibliothèques.
-        @Suppress("DEPRECATION")
-        resourceConfigurations += listOf("tr", "en", "fr", "nl")
+        // Tests E2E instrumentés (app/src/androidTest), lancés sur émulateur par e2e.yml.
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    androidResources {
+        // Les huit langues de l'app ; n'embarque pas les traductions des bibliothèques.
+        localeFilters += listOf("tr", "en", "fr", "nl", "es", "it", "ru", "ar")
     }
 
     signingConfigs {
@@ -91,12 +96,6 @@ android {
     }
 }
 
-kotlin {
-    compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_17)
-    }
-}
-
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
@@ -115,4 +114,13 @@ dependencies {
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.compose.ui.test.junit4)
     testImplementation(libs.roborazzi)
+
+    // Tests E2E sur émulateur : Compose UI Test + AndroidX Test (voir .github/workflows/e2e.yml)
+    androidTestImplementation(libs.junit4)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.rules)
+    androidTestImplementation(libs.androidx.test.espresso.core)
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
 }

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabe (de droite à gauche, supportsRtl dans le manifeste). Registre familier. -->
+<resources>
+    <string name="choose_answer">اختر الإجابة</string>
+    <plurals name="home_hint">
+        <item quantity="zero">يُعرض الحرف في ملء الشاشة. تنتظر %d ثانية قبل الرجوع.</item>
+        <item quantity="one">يُعرض الحرف في ملء الشاشة. تنتظر ثانية واحدة قبل الرجوع.</item>
+        <item quantity="two">يُعرض الحرف في ملء الشاشة. تنتظر ثانيتين قبل الرجوع.</item>
+        <item quantity="few">يُعرض الحرف في ملء الشاشة. تنتظر %d ثوانٍ قبل الرجوع.</item>
+        <item quantity="many">يُعرض الحرف في ملء الشاشة. تنتظر %d ثانية قبل الرجوع.</item>
+        <item quantity="other">يُعرض الحرف في ملء الشاشة. تنتظر %d ثانية قبل الرجوع.</item>
+    </plurals>
+    <plurals name="wait_duration">
+        <item quantity="zero">مدة الانتظار: %d ثانية</item>
+        <item quantity="one">مدة الانتظار: ثانية واحدة</item>
+        <item quantity="two">مدة الانتظار: ثانيتان</item>
+        <item quantity="few">مدة الانتظار: %d ثوانٍ</item>
+        <item quantity="many">مدة الانتظار: %d ثانية</item>
+        <item quantity="other">مدة الانتظار: %d ثانية</item>
+    </plurals>
+    <string name="answer_label">الإجابة</string>
+    <string name="answer_content_description">الإجابة %1$s</string>
+    <string name="seconds_short">%d ث</string>
+    <plurals name="wait_seconds">
+        <item quantity="zero">انتظر %d ثانية</item>
+        <item quantity="one">انتظر ثانية واحدة</item>
+        <item quantity="two">انتظر ثانيتين</item>
+        <item quantity="few">انتظر %d ثوانٍ</item>
+        <item quantity="many">انتظر %d ثانية</item>
+        <item quantity="other">انتظر %d ثانية</item>
+    </plurals>
+    <string name="time_is_up">انتهى الوقت</string>
+    <string name="done_chip">تم</string>
+    <string name="back">رجوع</string>
+    <string name="locked_note">لا يمكن الرجوع قبل انتهاء الوقت</string>
+</resources>

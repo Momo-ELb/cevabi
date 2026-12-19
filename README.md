@@ -12,7 +12,7 @@ repasser les règles actuelles du Play Store. On touche A, B, C ou D : la lettre
 
 | | 2018 (v2.0, « Cevabı Tablet ») | 2026 (v3.0, « Doğru Şık ») |
 |---|---|---|
-| targetSdk / minSdk | 26 / 15 | **36** / 24 |
+| compileSdk / targetSdk / minSdk | 26 / 26 / 15 | 37.1 / **36** / 24 |
 | versionCode / versionName | 2 / 2.0 | **3 / 3.0** |
 | Interface | XML + support library 26, 5 activités | **Jetpack Compose + Material 3**, une activité |
 | Formats | tablette paysage surtout | **responsive** : téléphone et tablette, portrait et paysage, fenêtres redimensionnables |
@@ -22,7 +22,7 @@ repasser les règles actuelles du Play Store. On touche A, B, C ou D : la lettre
 | Retour | `onBackPressed()` vidé | `BackHandler` compatible retour prédictif : bloqué 30 s, puis retour au choix |
 | Rotation | compteur remis à zéro | l'échéance est sauvegardée, le compte continue |
 | Nom | Cevabı Tablet | **Doğru Şık** (même package : la fiche et les installations existantes sont conservées) |
-| Langues | turc | turc (défaut), anglais, français, néerlandais |
+| Langues | turc | turc (défaut), anglais, français, néerlandais, espagnol, italien, russe, arabe (de droite à gauche) ; langue par application (Android 13+) |
 | Poids | 6,4 Mo de PNG de fond | aucune image matricielle dans l'interface |
 | Permissions / réseau / pub | aucune | aucune |
 
@@ -51,11 +51,37 @@ Ils touchent l'écran comme un utilisateur (l'équivalent Android de Playwright,
 - `ScreenFormatTest` : dans 8 formats (petit téléphone, téléphone portrait/paysage, pliable ouvert, tablette
   portrait/paysage, thème sombre), vérifie la grille 2 × 2 ou la ligne de 4 tuiles, que tout tient dans l'écran,
   et prend des captures avec Roborazzi (`app/build/outputs/roborazzi/`, artefact `dogru-sik-tests`).
-- `LocaleTest` : textes en français, anglais, néerlandais, et repli sur le turc pour une autre langue.
+- `LocaleTest` : textes en français, anglais, néerlandais, espagnol, italien, russe et arabe, repli sur le turc pour
+  une autre langue ; en arabe, la grille et la ligne de tuiles sont en miroir (de droite à gauche).
+- `SecurityTest` : le manifeste fusionné ne demande aucune permission, n'expose que l'activité du lanceur,
+  ne déclare ni service, ni receiver, ni provider, sauvegarde désactivée, RTL pris en charge.
 
 En local : `./gradlew testDebugUnitTest` (tests) ou `./gradlew recordRoborazziDebug` (tests + captures).
 
+### Tests E2E sur émulateur (`.github/workflows/e2e.yml`)
+
+`app/src/androidTest/DogruSikE2ETest` tourne sur de vrais émulateurs (Android 14 et 16) avec la vraie activité
+et la vraie horloge : accueil, choix, retour bloqué, les 30 s réellement attendues, « Dönmek » puis retour système,
+rotation sans remise à zéro, langue par application en arabe (textes et grille en miroir). Les textes attendus
+sont lus dans les ressources : les tests passent quelle que soit la langue de l'émulateur.
+En local, émulateur ou téléphone branché : `./gradlew connectedDebugAndroidTest`.
+
+Le smoke test (`.github/workflows/smoke.yml`) continue de tester l'APK release (R8) sur Android 7, 11, 15 et 16.
+
+### Sécurité (`.github/workflows/security.yml`)
+
+- CodeQL (requêtes `security-extended`, Kotlin/Java) à chaque push, PR et chaque lundi ; résultats dans l'onglet
+  Security › Code scanning du dépôt.
+- Graphe des dépendances Gradle envoyé à GitHub : Dependabot alerte sur toute bibliothèque vulnérable et propose
+  les mises à jour chaque lundi (`.github/dependabot.yml`, bibliothèques et actions).
+- Revue des dépendances sur chaque PR : refusée si une dépendance ajoutée a une vulnérabilité connue (gravité
+  moyenne ou plus).
+- gitleaks : aucun secret (clé, mot de passe, jeton) dans l'historique git.
+- `SecurityTest` (ci-dessus) verrouille le manifeste.
+
 ## Compiler
+
+Outils : AGP 9.5.3 (Kotlin intégré, Kotlin 2.5), Gradle 9.9, JDK 21, Compose BOM 2026.12, compileSdk 37.1.
 
 **GitHub Actions** (`.github/workflows/build.yml`) : à chaque push sur `main`, lint + APK debug + AAB release
 (artefact `dogru-sik-build`). Un tag `v*` publie en plus une Release GitHub avec l'APK de test et l'AAB.
@@ -98,6 +124,7 @@ app/src/main/java/tp/destroy/neo/cevab/
 app/src/main/res/
   drawable/                icône « Anneau » (avant-plan, monochrome, marque), petites icônes
   font/                    Poppins (SIL OFL 1.1, voir licenses/)
-  values*/                 textes tr / en / fr / nl
-play-store/                icône 512, bannière 1024×500, textes de la fiche
+  values*/                 textes tr / en / fr / nl / es / it / ru / ar
+  xml/locales_config.xml   langues proposées dans Réglages › Langues de l'application
+play-store/                icône 512, bannière 1024×500, textes de la fiche (8 langues)
 ```
