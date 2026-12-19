@@ -55,8 +55,10 @@ jobs:
           echo "CODE=$CODE" >> "$GITHUB_ENV"
           cp app/build/outputs/apk/debug/app-debug.apk "out/dogru-sik-$VERSION-debug.apk"
           cp app/build/outputs/bundle/release/app-release.aab "out/dogru-sik-$VERSION-release.aab"
+          # Mapping R8 : à joindre à l'AAB dans la Play Console pour lire les plantages.
+          cp app/build/outputs/mapping/release/mapping.txt "out/dogru-sik-$VERSION-mapping.txt"
 
-      # Affiche le certificat qui signe l'AAB : doit être la clé d'upload (SHA-256 1C:0F:9F:9F…).
+      # Affiche le certificat qui signe l'AAB : doit être la clé d'upload (clé de 2018 : SHA-256 B5:8A:BB:2B…, ou la nouvelle clé après réinitialisation).
       - name: Check release signature
         run: |
           if keytool -printcert -jarfile app/build/outputs/bundle/release/app-release.aab > /tmp/cert.txt 2>&1; then
@@ -80,6 +82,7 @@ jobs:
             echo
             echo "- \`dogru-sik-$VERSION-debug.apk\` : APK de test, s'installe directement sur un téléphone."
             echo "- \`dogru-sik-$VERSION-release.aab\` : à envoyer dans la Play Console (signé avec la clé d'upload : $SIGNED)."
+            echo "- \`dogru-sik-$VERSION-mapping.txt\` : mapping R8 de cet AAB."
           } > README.md
           git init -q -b builds
           git config user.name "github-actions[bot]"

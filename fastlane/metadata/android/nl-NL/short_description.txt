@@ -1,0 +1,1 @@
+Toont het gekozen antwoord (A, B, C, D) schermvullend, met 30 s wachttijd.

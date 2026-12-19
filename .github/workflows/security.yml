@@ -34,9 +34,11 @@ jobs:
           build-mode: manual
           queries: security-extended
       - name: Build
+        # --no-build-cache : si la compilation Kotlin sort du cache Gradle (FROM-CACHE, sources identiques à main),
+        # CodeQL ne voit aucun fichier compilé et échoue (« could not process any code written in Java/Kotlin »).
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          ./gradlew --no-daemon --no-build-cache assembleDebug
       - uses: github/codeql-action/analyze@v3
         with:
           category: "/language:java-kotlin"

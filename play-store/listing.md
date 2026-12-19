@@ -72,7 +72,7 @@ Versie 3.0: nieuw ontwerp, schermen voor telefoon en tablet in portret en landsc
 
 **Título**: Doğru Şık
 
-**Descripción breve**: Muestra la respuesta elegida (A, B, C, D) a pantalla completa, con 30 s de espera.
+**Descripción breve**: Muestra la respuesta elegida (A, B, C, D) a pantalla completa y espera 30 s.
 
 **Descripción completa**:
 

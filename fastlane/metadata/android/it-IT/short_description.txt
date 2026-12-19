@@ -1,0 +1,1 @@
+Mostra la risposta scelta (A, B, C, D) a schermo intero, con 30 s di attesa.

@@ -1,0 +1,7 @@
+Doğru Şık est un petit assistant pour les jeux de questions-réponses, en classe ou à la maison.
+
+• Touchez A, B, C ou D : la lettre choisie remplit tout l'écran.
+• Impossible de revenir en arrière pendant les 30 secondes d'attente ; ensuite le bouton « Retour » apparaît.
+• Pas de publicité, pas de permission, pas d'Internet. Aucune donnée n'est collectée.
+
+Version 3.0 : nouveau design, écrans adaptés au téléphone et à la tablette en portrait comme en paysage, anneau de compte à rebours, thème sombre, nouvelle icône, compatibilité Android 16.
