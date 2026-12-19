@@ -41,36 +41,33 @@ jobs:
         with:
           category: "/language:java-kotlin"
 
-  dependency-graph:
-    name: Graphe des dépendances
-    if: github.event_name != 'pull_request'
+  dependencies:
+    # Le graphe des dépendances doit être activé dans Settings › Code security (« Dependency graph »), sinon ni
+    # l'envoi du graphe ni la revue ne fonctionnent.
+    name: Dépendances (graphe + revue)
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
+      # Envoie le graphe des dépendances Gradle à GitHub (alertes Dependabot). Sur une PR, le graphe est rattaché
+      # au commit de tête, ce qui permet la revue juste après.
       - uses: gradle/actions/dependency-submission@v4
         with:
           dependency-resolution-task: ":app:dependencies"
           additional-arguments: "--configuration releaseRuntimeClasspath"
-
-  dependency-review:
-    name: Revue des dépendances
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/dependency-review-action@v4
+      - name: Revue des dépendances (PR)
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@v4
         with:
           fail-on-severity: moderate
           comment-summary-in-pr: on-failure
+          retry-on-snapshot-warnings: true
 
   secrets:
     name: Recherche de secrets (gitleaks)
