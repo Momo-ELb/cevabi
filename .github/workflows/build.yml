@@ -135,7 +135,7 @@ jobs:
 
       - name: GitHub Release (tags v*)
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: out/*
           prerelease: ${{ contains(github.ref_name, '-') }}
