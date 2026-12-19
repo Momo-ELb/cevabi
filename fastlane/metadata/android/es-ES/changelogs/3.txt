@@ -1,0 +1,1 @@
+Nuevo diseño, adaptado a teléfono y tableta, anillo de cuenta atrás, tema oscuro, nuevo icono, compatibilidad con Android 16.

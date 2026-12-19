@@ -1,0 +1,7 @@
+Doğru Şık, sınıfta veya evde yapılan soru-cevap oyunları için basit bir yardımcıdır.
+
+• A, B, C veya D'ye dokunun: seçilen harf tüm ekranı kaplar.
+• 30 saniyelik bekleme süresi boyunca geri dönülemez; süre dolunca « Dönmek » düğmesi belirir.
+• Reklam yok, izin yok, internet yok. Hiçbir veri toplanmaz.
+
+Sürüm 3.0: yepyeni tasarım, telefon ve tablette dikey/yatay uyumlu ekranlar, geri sayım halkası, karanlık tema, yeni simge, Android 16 uyumluluğu.

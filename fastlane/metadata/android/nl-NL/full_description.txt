@@ -1,0 +1,7 @@
+Doğru Şık is een klein hulpje voor quizspelletjes, in de klas of thuis.
+
+• Tik op A, B, C of D: de gekozen letter vult het hele scherm.
+• Tijdens de 30 seconden wachttijd kun je niet terug; daarna verschijnt de knop « Terug ».
+• Geen reclame, geen machtigingen, geen internet. Er worden geen gegevens verzameld.
+
+Versie 3.0: nieuw ontwerp, schermen voor telefoon en tablet in portret en landschap, aftelring, donker thema, nieuw pictogram, Android 16-compatibiliteit.

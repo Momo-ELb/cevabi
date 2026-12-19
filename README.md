@@ -100,6 +100,12 @@ La Play Console attend un AAB signé avec la clé d'upload de 2018 :
   `UPLOAD_KEY_ALIAS`, `UPLOAD_KEY_PASSWORD`. L'AAB de la Release est alors directement envoyable.
 - Clé perdue : Play Console ▸ *Signature d'application ▸ Clé d'importation ▸ Demander la réinitialisation*.
 
+## Remise en ligne sur Google Play
+
+Marche à suivre complète dans `play-store/play-console.md` : clé d'importation (`play-store/cle-upload.sh`),
+compte de service, déclarations, puis envoi automatisé par le workflow « Envoi sur Google Play »
+(`play-upload.yml`, fastlane supply : AAB + mapping, notes de version, fiche 8 langues, visuels).
+
 ## État dans la Play Console (relevé le 12/12/2026)
 
 - App « Cevabı Tablet », **supprimée par Google le 20/07/2021** faute d'avoir rempli *Audience cible et contenu*.
@@ -128,5 +134,6 @@ app/src/main/res/
   font/                    Poppins (SIL OFL 1.1, voir licenses/)
   values*/                 textes tr / en / fr / nl / es / it / ru / ar
   xml/locales_config.xml   langues proposées dans Réglages › Langues de l'application
-play-store/                icône 512, bannière 1024×500, textes de la fiche (8 langues)
+play-store/                icône 512, bannière 1024×500, textes de la fiche (8 langues), guide Play Console, script de clé
+fastlane/metadata/android/ fiche et notes de version par langue (lues par play-upload.yml)
 ```

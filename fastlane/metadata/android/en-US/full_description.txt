@@ -1,0 +1,7 @@
+Doğru Şık is a small helper for quiz games, in class or at home.
+
+• Tap A, B, C or D: the chosen letter fills the whole screen.
+• No going back during the 30-second wait; then the "Back" button appears.
+• No ads, no permissions, no internet. No data is collected.
+
+Version 3.0: brand-new design, screens that fit phones and tablets in portrait and landscape, countdown ring, dark theme, new icon, Android 16 compatibility.
