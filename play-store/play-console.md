@@ -71,3 +71,10 @@ pays : tous, gratuite.
 La version apparaît « En cours d'examen » ; comme la publication gérée est désactivée, elle passe en ligne seule
 (quelques jours pour une app qui revient après suppression). Les visuels pourront être remplacés plus tard par
 ceux du canvas Claude Design.
+
+## État au 19/12/2026
+
+3.1 (4) envoyée pour examen le 19/12/2026 avec la fiche en 8 langues (fr-FR par défaut, plus tr-TR, en-US, nl-NL, es-ES,
+it-IT, ru-RU, ar, textes de `fastlane/metadata/android/`) et les notes `changelogs/4.txt`. L'examen de la 3.0 (3) a été
+relancé avec elle (choix de Mohamed). Smoke test : l'échec sur Android 15 vient du « Pixel Launcher isn't responding »
+de l'émulateur, qui recouvre l'app (capture `api35/01-accueil.png` de la branche `smoke`), pas de Doğru Şık.
