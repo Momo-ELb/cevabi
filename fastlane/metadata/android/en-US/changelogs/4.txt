@@ -1,0 +1,1 @@
+New languages: Spanish, Italian, Russian and Arabic (right to left). Technical improvements and compatibility with recent Android versions.

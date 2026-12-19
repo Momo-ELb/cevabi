@@ -1,7 +1,7 @@
 # Doğru Şık — remise en ligne sur Google Play
 
 Compte développeur « Mohamed Lb » (mohamed.elbejjati.dev@gmail.com). Package `tp.destroy.neo.cevab`, fiche
-« Cevabı Tablet » (supprimée par Google le 20/07/2021) à renommer **Doğru Şık**. Version à envoyer : 3.0 (versionCode 3).
+« Cevabı Tablet » (supprimée par Google le 20/07/2021) à renommer **Doğru Şık**. Version à envoyer : 3.1 (versionCode 4) ; la 3.0 (3) a été envoyée pour examen le 16/12/2026.
 
 La mise en ligne se fait dans la Play Console, dans Chrome (avec l'extension Claude). Avant : la clé d'importation (1),
 qui ne peut venir que de toi. Tout le reste est prêt : `bash play-store/telecharger-assets.sh` rassemble l'AAB signé,
@@ -25,12 +25,12 @@ que l'AAB produit est signé. Garde la clé et son mot de passe dans ton gestion
 
 `bash play-store/telecharger-assets.sh` (sur ton ordinateur) → `~/DogruSik-play/` :
 
-- `dogru-sik-3.0-release.aab` : signé avec la clé d'importation par le build de `main` (branche `builds`) ;
-  `dogru-sik-3.0-mapping.txt` : mapping R8, à joindre dans la version (« Désobfuscation » › importer).
+- `dogru-sik-<version>-release.aab` : signé avec la clé d'importation par le build de `main` (branche `builds`) ;
+  `dogru-sik-<version>-mapping.txt` : mapping R8, à joindre dans la version (« Désobfuscation » › importer).
 - `icon-512.png`, `feature-graphic-1024x500.png`.
 - `captures-telephone/` (4 captures 720 × 1280), `captures-tablette-7/` (1600 × 2560), `captures-tablette-10/`
   (2560 × 1600) : écrans réels pris par les tests Roborazzi, en turc. Play exige au moins 2 captures téléphone.
-- `fiche/<langue>/title.txt`, `short_description.txt`, `full_description.txt`, `changelogs/3.txt` pour tr-TR
+- `fiche/<langue>/title.txt`, `short_description.txt`, `full_description.txt`, `changelogs/<versionCode>.txt` pour tr-TR
   (langue par défaut), en-US, fr-FR, nl-NL, es-ES, it-IT, ru-RU, ar.
 
 ## 3. Déclarations dans la Play Console (à la main, ~15 minutes)
@@ -62,7 +62,7 @@ pays : tous, gratuite.
    textes de `fiche/<langue>/`. Les visuels de la langue par défaut servent aux autres.
 3. **Paramètres de la fiche** : catégorie Éducation (ou Outils), e-mail mohamed.elbejjati.dev@gmail.com.
 4. **Version** (Tester et publier › Production › Créer une version) : importer l'AAB, puis le mapping ; notes de
-   version par langue depuis `fiche/<langue>/changelogs/3.txt` (balises `<tr-TR>…</tr-TR>`, etc.) ; pays : tous.
+   version par langue depuis `fiche/<langue>/changelogs/<versionCode>.txt` (balises `<tr-TR>…</tr-TR>`, etc.) ; pays : tous.
    Si la Console refuse l'AAB « signé avec une mauvaise clé », c'est l'étape 1 qui n'est pas terminée.
 5. **Vérifier et publier** : la Console liste ce qui manque encore (déclarations de l'étape 3).
 

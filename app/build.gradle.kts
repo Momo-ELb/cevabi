@@ -31,8 +31,8 @@ android {
         minSdk = 24
         targetSdk = 36
         // Version publiée en 2018 : versionCode 2. Toute mise à jour doit être supérieure.
-        versionCode = 3
-        versionName = "3.0"
+        versionCode = 4
+        versionName = "3.1"
 
         // Tests E2E instrumentés (app/src/androidTest), lancés sur émulateur par e2e.yml.
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
