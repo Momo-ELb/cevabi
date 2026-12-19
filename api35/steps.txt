@@ -1,0 +1,17 @@
+[api35] Installation de app-release.apk
+[api35] 1. Lancement
+[api35]    appli au premier plan
+[api35] 2. Choix de la réponse A
+[api35] ÉCHEC : tuile A introuvable
+[api35] 3. Retour système pendant le compte à rebours (doit être bloqué)
+[api35]    retour bloqué, l'appli reste affichée
+[api35] 4. Rotation en paysage puis retour en portrait
+[api35] 5. Fin du compte à rebours
+[api35] ÉCHEC : le bouton de retour n'apparaît pas après 30 s
+[api35] 6. Retour à l'accueil
+[api35] ÉCHEC : l'accueil ne réapparaît pas après le retour
+[api35] 7. Thème sombre (recréation de l'activité) et réponse D
+[api35] ÉCHEC : tuile D introuvable en thème sombre
+[api35] 8. Monkey : 2500 événements aléatoires
+[api35]    Events injected: 2500 sans plantage
+[api35] RÉSULTAT : ÉCHEC

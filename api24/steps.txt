@@ -1,0 +1,14 @@
+[api24] Installation de app-release.apk
+[api24] 1. Lancement
+[api24]    appli au premier plan
+[api24] 2. Choix de la réponse A
+[api24] 3. Retour système pendant le compte à rebours (doit être bloqué)
+[api24]    retour bloqué, l'appli reste affichée
+[api24] 4. Rotation en paysage puis retour en portrait
+[api24] 5. Fin du compte à rebours
+[api24]    bouton de retour affiché
+[api24] 6. Retour à l'accueil
+[api24]    accueil affiché
+[api24] 8. Monkey : 2500 événements aléatoires
+[api24]    Events injected: 2500 sans plantage
+[api24] RÉSULTAT : OK

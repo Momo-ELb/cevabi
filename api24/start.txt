@@ -1,0 +1,7 @@
+Starting: Intent { cmp=tp.destroy.neo.cevab/.MainActivity }
+Status: ok
+Activity: tp.destroy.neo.cevab/.MainActivity
+ThisTime: 1031
+TotalTime: 1031
+WaitTime: 1051
+Complete

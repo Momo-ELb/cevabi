@@ -1,0 +1,15 @@
+[api36] Installation de app-release.apk
+[api36] 1. Lancement
+[api36]    appli au premier plan
+[api36] 2. Choix de la réponse A
+[api36] 3. Retour système pendant le compte à rebours (doit être bloqué)
+[api36]    retour bloqué, l'appli reste affichée
+[api36] 4. Rotation en paysage puis retour en portrait
+[api36] 5. Fin du compte à rebours
+[api36]    bouton de retour affiché
+[api36] 6. Retour à l'accueil
+[api36]    accueil affiché
+[api36] 7. Thème sombre (recréation de l'activité) et réponse D
+[api36] 8. Monkey : 2500 événements aléatoires
+[api36]    Events injected: 2500 sans plantage
+[api36] RÉSULTAT : OK
